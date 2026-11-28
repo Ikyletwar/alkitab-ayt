@@ -2,14 +2,14 @@
 
 # Firman — Alkitab AYT
 
-[![Live](https://img.shields.io/badge/Live-GitHub%20Pages-0A84FF?style=for-the-badge&logo=github)](https://ikykletwar.github.io/alkitab-ayt/)
-[![66 kitab](https://img.shields.io/badge/66%20kitab-Lengkap-FFBE5C?style=for-the-badge)](https://ikykletwar.github.io/alkitab-ayt/)
+[![Live](https://img.shields.io/badge/Live-GitHub%20Pages-0A84FF?style=for-the-badge&logo=github)](https://ikyletwar.github.io/alkitab-ayt/)
+[![66 kitab](https://img.shields.io/badge/66%20kitab-Lengkap-FFBE5C?style=for-the-badge)](https://ikyletwar.github.io/alkitab-ayt/)
 [![Statis](https://img.shields.io/badge/Vanilla%20JS-No%20framework-4ADED5?style=for-the-badge&logo=javascript)](./js)
 [![Offline](https://img.shields.io/badge/Offline-Ready-7C5CFF?style=for-the-badge)](./sw.js)
 
 **Repo:** `alkitab-ayt` · **Deskripsi:** Pembaca Alkitab AYT 66 kitab, statis, ultra-ringan, pencarian referensi + teks, dan bisa dibaca offline setelah dibuka sekali.
 
-<a href="https://ikykletwar.github.io/alkitab-ayt/">
+<a href="https://ikyletwar.github.io/alkitab-ayt/">
   <img src="assets/readme-hero.gif" alt="Animasi 66 kitab menyala bergantian, bilah progres, dan kartu Yohanes 3">
 </a>
 
@@ -205,7 +205,7 @@ Kode aplikasi: bebas dipakai untuk pembacaan pribadi dan pengembangan non-komers
 
 <div align="center">
 
-**Firman — Alkitab AYT** · `alkitab-ayt` · <https://ikykletwar.github.io/alkitab-ayt/>
+**Firman — Alkitab AYT** · `alkitab-ayt` · <https://ikyletwar.github.io/alkitab-ayt/>
 
 <sub>Dibuat dengan vanilla HTML/CSS/JS. Tanpa framework. Tanpa build step. Tanpa iklan.</sub>
 
