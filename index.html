@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<meta name="description" content="Pembaca Alkitab bahasa Indonesia yang ringan dan cepat: Perjanjian Lama dan Baru, teks Alkitab Yang Terbuka (AYT).">
+<title>Firman — Alkitab AYT</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+try {
+  var s = JSON.parse(localStorage.getItem('ayt:set') || '{}');
+  if (s.theme && s.theme !== 'auto') document.documentElement.dataset.theme = s.theme;
+  if (s.fs != null) document.documentElement.style.setProperty('--reader-fs', ['16px','18px','21px'][s.fs] || '18px');
+  if (s.align) document.documentElement.dataset.align = 'justify';
+} catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#app">Lewati ke isi</a>
+
+<header class="topbar">
+  <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="Buka daftar kitab" aria-expanded="false" aria-controls="book-nav">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span class="brand-text"><strong>Firman</strong><small>Lama + Baru · AYT</small></span>
+  </a>
+  <div class="top-actions">
+    <button id="search-open" class="text-btn" type="button" aria-label="Cari ayat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Cari</span>
+    </button>
+    <button id="bm-open" class="icon-btn" type="button" aria-label="Lihat ayat tersimpan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12v15L12 15l-6 4.5z"/></svg>
+    </button>
+    <button id="settings-open" class="icon-btn" type="button" aria-label="Pengaturan tampilan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav id="book-nav" aria-label="Daftar kitab">
+    <div class="nav-head">
+      <label class="sr-only" for="book-filter">Cari kitab</label>
+      <input id="book-filter" type="search" placeholder="Cari kitab…" autocomplete="off">
+      <div id="testament-set" class="seg test-set" role="group" aria-label="Pilih perjanjian">
+        <button type="button" data-test="all" aria-pressed="true">Semua</button>
+        <button type="button" data-test="0" aria-pressed="false">PL</button>
+        <button type="button" data-test="1" aria-pressed="false">PB</button>
+      </div>
+    </div>
+    <div id="book-groups"></div>
+  </nav>
+  <div id="nav-scrim" aria-hidden="true"></div>
+
+  <main id="app" tabindex="-1">
+    <div class="boot" aria-hidden="true">
+      <div class="boot-line"></div><div class="boot-line"></div><div class="boot-line"></div>
+    </div>
+  </main>
+</div>
+
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="search-dialog" aria-labelledby="search-title">
+  <div class="dlg-head">
+    <h2 id="search-title">Cari ayat</h2>
+    <button class="icon-btn dlg-close" type="button" data-close aria-label="Tutup pencarian">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body">
+    <label class="sr-only" for="q">Kata kunci</label>
+    <input id="q" class="big-input" type="search" placeholder="Teks, ayat, pasal, atau kitab…" autocomplete="off">
+    <div id="search-examples" class="search-examples" aria-label="Contoh pencarian">
+      <span>Contoh</span>
+      <button type="button" data-fill="kasih">Teks · kasih</button>
+      <button type="button" data-fill="Kejadian 1:1">Ayat · Kej 1:1</button>
+      <button type="button" data-fill="Mazmur 23">Pasal · Mzm 23</button>
+      <button type="button" data-fill="kejadian">Kitab · Kejadian</button>
+      <button type="button" data-fill="Yohanes 3:16">Injil · Yoh 3:16</button>
+    </div>
+    <p id="search-status" class="hint">Cari teks, ayat, pasal, atau kitab. Contoh: <em>Kejadian 1 terang</em>.</p>
+    <div id="quick" class="quick"></div>
+    <div id="results" class="results"></div>
+  </div>
+</dialog>
+
+<dialog id="chapter-dialog" aria-labelledby="chapter-title">
+  <div class="dlg-head">
+    <h2 id="chapter-title">Pilih pasal</h2>
+    <button class="icon-btn dlg-close" type="button" data-close aria-label="Tutup pilihan pasal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body"><div id="chapter-grid" class="chapter-grid"></div></div>
+</dialog>
+
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <div class="dlg-head">
+    <h2 id="settings-title">Pengaturan</h2>
+    <button class="icon-btn dlg-close" type="button" data-close aria-label="Tutup pengaturan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body">
+    <fieldset class="field"><legend>Tema</legend><div id="theme-set" class="seg"></div></fieldset>
+    <fieldset class="field"><legend>Ukuran teks</legend><div id="fs-set" class="seg"></div></fieldset>
+    <fieldset class="field"><legend>Rata teks</legend><div id="align-set" class="seg"></div></fieldset>
+    <div class="about">
+      <p><strong>Ayat tidak tersimpan di server.</strong> Data teks diunduh sekali lalu disimpan di perangkat agar bisa dibaca tanpa kuota berulang.</p>
+      <p>Teks: <em>Alkitab Yang Terbuka (AYT)</em> © YLSA-AYT 2011–2024 (Yayasan Lembaga SABDA), CC BY-NC-SA — penggunaan non-komersial. <a href="https://ayt.co/dev/license.php" target="_blank" rel="noopener noreferrer">Keterangan hak cipta</a></p>
+      <p class="keys">Pintasan: <kbd>←</kbd> <kbd>→</kbd> pasal · <kbd>j</kbd> <kbd>k</kbd> ayat · <kbd>/</kbd> cari · <kbd>b</kbd> tandai · <kbd>t</kbd> tema · <kbd>?</kbd> bantuan</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="bm-dialog" aria-labelledby="bm-title">
+  <div class="dlg-head">
+    <h2 id="bm-title">Ayat tersimpan</h2>
+    <button class="icon-btn dlg-close" type="button" data-close aria-label="Tutup daftar ayat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body"><div id="bm-list" class="results"></div></div>
+</dialog>
+
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <div class="dlg-head">
+    <h2 id="help-title">Pintasan keyboard</h2>
+    <button class="icon-btn dlg-close" type="button" data-close aria-label="Tutup bantuan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body"><div class="keys-list">
+    <div><kbd>←</kbd><kbd>→</kbd><span>Pasal sebelumnya / berikutnya</span></div>
+    <div><kbd>j</kbd><kbd>k</kbd><span>Ayat berikutnya / sebelumnya</span></div>
+    <div><kbd>/</kbd><span>Buka pencarian</span></div>
+    <div><kbd>b</kbd><span>Tandai / hapus tanda ayat</span></div>
+    <div><kbd>t</kbd><span>Ganti tema</span></div>
+    <div><kbd>?</kbd><span>Tampilkan bantuan ini</span></div>
+    <div><kbd>Esc</kbd><span>Tutup dialog / daftar kitab</span></div>
+  </div></div>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

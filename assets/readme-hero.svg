@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="Animasi 66 kitab menyala">
+  <style>
+    .tile { opacity:.22; animation: pulse 2.8s ease-in-out infinite; }
+    .p1 { fill:#4aded5; } .p2 { fill:#ffbe5c; }
+    .bar { animation: sweep 2.8s ease-in-out infinite; transform-origin:54px 168px; }
+    .card { animation: float 4s ease-in-out infinite; }
+    .word { animation: reveal 2.8s steps(13,end) infinite; overflow:hidden; white-space:nowrap; }
+    @keyframes pulse { 0%,100%{opacity:.22} 45%{opacity:1} }
+    @keyframes sweep { 0%{transform:scaleX(0)} 55%,100%{transform:scaleX(1)} }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    @keyframes reveal { 0%{width:0} 55%,100%{width:290px} }
+    @media (prefers-reduced-motion: reduce) { * { animation:none !important; opacity:1 !important; } .bar{transform:none} }
+  </style>
+  <rect width="960" height="360" fill="#080d16"/>
+  <text x="54" y="30" fill="#4aded5" font-family="monospace" font-size="12">ALKITAB AYT / 66 KITAB / OFFLINE</text>
+  <text x="52" y="82" fill="#e8f0f9" font-family="sans-serif" font-size="42" font-weight="700">FIRMAN YANG</text>
+  <g class="word"><text x="52" y="130" fill="#ffbe5c" font-family="sans-serif" font-size="42" font-weight="700">SELALU DEKAT.</text></g>
+  <rect x="54" y="166" width="600" height="5" rx="2" fill="#223648"/>
+  <rect class="bar" x="54" y="166" width="600" height="5" rx="2" fill="#4aded5"/>
+  <g transform="translate(54 190)">
+    <rect class="tile p1" x="0" y="0" width="12" height="12" rx="3" style="animation-delay:0.00s"/>
+    <rect class="tile p1" x="17" y="0" width="12" height="12" rx="3" style="animation-delay:0.11s"/>
+    <rect class="tile p1" x="34" y="0" width="12" height="12" rx="3" style="animation-delay:0.22s"/>
+    <rect class="tile p1" x="51" y="0" width="12" height="12" rx="3" style="animation-delay:0.33s"/>
+    <rect class="tile p1" x="68" y="0" width="12" height="12" rx="3" style="animation-delay:0.44s"/>
+    <rect class="tile p1" x="85" y="0" width="12" height="12" rx="3" style="animation-delay:0.55s"/>
+    <rect class="tile p1" x="102" y="0" width="12" height="12" rx="3" style="animation-delay:0.66s"/>
+    <rect class="tile p1" x="119" y="0" width="12" height="12" rx="3" style="animation-delay:0.77s"/>
+    <rect class="tile p1" x="136" y="0" width="12" height="12" rx="3" style="animation-delay:0.88s"/>
+    <rect class="tile p1" x="153" y="0" width="12" height="12" rx="3" style="animation-delay:0.99s"/>
+    <rect class="tile p1" x="170" y="0" width="12" height="12" rx="3" style="animation-delay:1.10s"/>
+    <rect class="tile p1" x="0" y="22" width="12" height="12" rx="3" style="animation-delay:1.21s"/>
+    <rect class="tile p1" x="17" y="22" width="12" height="12" rx="3" style="animation-delay:1.32s"/>
+    <rect class="tile p1" x="34" y="22" width="12" height="12" rx="3" style="animation-delay:1.43s"/>
+    <rect class="tile p1" x="51" y="22" width="12" height="12" rx="3" style="animation-delay:1.54s"/>
+    <rect class="tile p1" x="68" y="22" width="12" height="12" rx="3" style="animation-delay:1.65s"/>
+    <rect class="tile p1" x="85" y="22" width="12" height="12" rx="3" style="animation-delay:1.76s"/>
+    <rect class="tile p1" x="102" y="22" width="12" height="12" rx="3" style="animation-delay:1.87s"/>
+    <rect class="tile p1" x="119" y="22" width="12" height="12" rx="3" style="animation-delay:1.98s"/>
+    <rect class="tile p1" x="136" y="22" width="12" height="12" rx="3" style="animation-delay:2.09s"/>
+    <rect class="tile p1" x="153" y="22" width="12" height="12" rx="3" style="animation-delay:2.20s"/>
+    <rect class="tile p1" x="170" y="22" width="12" height="12" rx="3" style="animation-delay:2.31s"/>
+    <rect class="tile p1" x="0" y="44" width="12" height="12" rx="3" style="animation-delay:0.00s"/>
+    <rect class="tile p1" x="17" y="44" width="12" height="12" rx="3" style="animation-delay:0.11s"/>
+    <rect class="tile p1" x="34" y="44" width="12" height="12" rx="3" style="animation-delay:0.22s"/>
+    <rect class="tile p1" x="51" y="44" width="12" height="12" rx="3" style="animation-delay:0.33s"/>
+    <rect class="tile p1" x="68" y="44" width="12" height="12" rx="3" style="animation-delay:0.44s"/>
+    <rect class="tile p1" x="85" y="44" width="12" height="12" rx="3" style="animation-delay:0.55s"/>
+    <rect class="tile p1" x="102" y="44" width="12" height="12" rx="3" style="animation-delay:0.66s"/>
+    <rect class="tile p1" x="119" y="44" width="12" height="12" rx="3" style="animation-delay:0.77s"/>
+    <rect class="tile p1" x="136" y="44" width="12" height="12" rx="3" style="animation-delay:0.88s"/>
+    <rect class="tile p1" x="153" y="44" width="12" height="12" rx="3" style="animation-delay:0.99s"/>
+    <rect class="tile p1" x="170" y="44" width="12" height="12" rx="3" style="animation-delay:1.10s"/>
+    <rect class="tile p1" x="0" y="66" width="12" height="12" rx="3" style="animation-delay:1.21s"/>
+    <rect class="tile p1" x="17" y="66" width="12" height="12" rx="3" style="animation-delay:1.32s"/>
+    <rect class="tile p1" x="34" y="66" width="12" height="12" rx="3" style="animation-delay:1.43s"/>
+    <rect class="tile p1" x="51" y="66" width="12" height="12" rx="3" style="animation-delay:1.54s"/>
+    <rect class="tile p1" x="68" y="66" width="12" height="12" rx="3" style="animation-delay:1.65s"/>
+    <rect class="tile p1" x="85" y="66" width="12" height="12" rx="3" style="animation-delay:1.76s"/>
+    <rect class="tile p2" x="102" y="66" width="12" height="12" rx="3" style="animation-delay:1.87s"/>
+    <rect class="tile p2" x="119" y="66" width="12" height="12" rx="3" style="animation-delay:1.98s"/>
+    <rect class="tile p2" x="136" y="66" width="12" height="12" rx="3" style="animation-delay:2.09s"/>
+    <rect class="tile p2" x="153" y="66" width="12" height="12" rx="3" style="animation-delay:2.20s"/>
+    <rect class="tile p2" x="170" y="66" width="12" height="12" rx="3" style="animation-delay:2.31s"/>
+    <rect class="tile p2" x="0" y="88" width="12" height="12" rx="3" style="animation-delay:0.00s"/>
+    <rect class="tile p2" x="17" y="88" width="12" height="12" rx="3" style="animation-delay:0.11s"/>
+    <rect class="tile p2" x="34" y="88" width="12" height="12" rx="3" style="animation-delay:0.22s"/>
+    <rect class="tile p2" x="51" y="88" width="12" height="12" rx="3" style="animation-delay:0.33s"/>
+    <rect class="tile p2" x="68" y="88" width="12" height="12" rx="3" style="animation-delay:0.44s"/>
+    <rect class="tile p2" x="85" y="88" width="12" height="12" rx="3" style="animation-delay:0.55s"/>
+    <rect class="tile p2" x="102" y="88" width="12" height="12" rx="3" style="animation-delay:0.66s"/>
+    <rect class="tile p2" x="119" y="88" width="12" height="12" rx="3" style="animation-delay:0.77s"/>
+    <rect class="tile p2" x="136" y="88" width="12" height="12" rx="3" style="animation-delay:0.88s"/>
+    <rect class="tile p2" x="153" y="88" width="12" height="12" rx="3" style="animation-delay:0.99s"/>
+    <rect class="tile p2" x="170" y="88" width="12" height="12" rx="3" style="animation-delay:1.10s"/>
+    <rect class="tile p2" x="0" y="110" width="12" height="12" rx="3" style="animation-delay:1.21s"/>
+    <rect class="tile p2" x="17" y="110" width="12" height="12" rx="3" style="animation-delay:1.32s"/>
+    <rect class="tile p2" x="34" y="110" width="12" height="12" rx="3" style="animation-delay:1.43s"/>
+    <rect class="tile p2" x="51" y="110" width="12" height="12" rx="3" style="animation-delay:1.54s"/>
+    <rect class="tile p2" x="68" y="110" width="12" height="12" rx="3" style="animation-delay:1.65s"/>
+    <rect class="tile p2" x="85" y="110" width="12" height="12" rx="3" style="animation-delay:1.76s"/>
+    <rect class="tile p2" x="102" y="110" width="12" height="12" rx="3" style="animation-delay:1.87s"/>
+    <rect class="tile p2" x="119" y="110" width="12" height="12" rx="3" style="animation-delay:1.98s"/>
+    <rect class="tile p2" x="136" y="110" width="12" height="12" rx="3" style="animation-delay:2.09s"/>
+    <rect class="tile p2" x="153" y="110" width="12" height="12" rx="3" style="animation-delay:2.20s"/>
+    <rect class="tile p2" x="170" y="110" width="12" height="12" rx="3" style="animation-delay:2.31s"/>
+  </g>
+  <g class="card">
+    <rect x="676" y="104" width="242" height="188" rx="16" fill="#101b2a" stroke="#4aded5" stroke-opacity=".55"/>
+    <text x="696" y="136" fill="#4aded5" font-family="sans-serif" font-size="22" font-weight="700">YOHANES 3</text>
+    <text x="696" y="176" fill="#e8f0f9" font-family="sans-serif" font-size="14">Karena Allah sangat</text>
+    <text x="696" y="200" fill="#e8f0f9" font-family="sans-serif" font-size="14">mengasihi dunia ini,</text>
+    <text x="696" y="224" fill="#e8f0f9" font-family="sans-serif" font-size="14">Dia menganugerahkan…</text>
+    <rect x="696" y="266" width="62" height="8" rx="4" fill="#ffbe5c"/>
+  </g>
+</svg>
